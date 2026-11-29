@@ -50,6 +50,7 @@ public class Tokenizer {
 			
 			// Otherwise
 			} else {
+				// Otherwise
 				switch (currCharacter) {
 					// AND
 					case '&':
@@ -103,6 +104,18 @@ public class Tokenizer {
 					// STRING
 					case '"':
 						inString = true;
+						break;
+
+					// ARITHMETIC OPERATOR
+					case '/', '+', '*', '-':
+						// If there exists word stored in prev
+						if (prev.length() > 0) {
+							// Create new token with word
+							createWordToken(prev);
+							prev = "";  // Reset
+						}
+
+						tokenizedArray.add(new Token(Token.Type.ARITHMETIC, String.valueOf(currCharacter)));
 						break;
 	
 					// Not key character or whitespace

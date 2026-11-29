@@ -16,6 +16,7 @@ public record Token(Type type, String text) {
 		SEMICOLON,
 		AND,
 		OR,
-		NUMBER
+		NUMBER,
+		ARITHMETIC  // Arithmetic operators /, *, +, -
 	}
 }
