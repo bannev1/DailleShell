@@ -203,7 +203,7 @@ For example, `rename "my path" path` is a valid command.
 ### v2.0.0
 
 - [ ] Redirects
-  - [ ] Support for external commands (i.e, Vim, git, etc)
+  - [x] Support for external commands (i.e, Vim, git, etc)
   - [ ] Ability to download new commands
 - [x] Support for quotation marks in commands
 - [ ] Support for basic arithmetic
