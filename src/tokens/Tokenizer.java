@@ -33,6 +33,9 @@ public class Tokenizer {
 		// If is in a string
 		boolean inString = false;
 
+		// If is a number
+		boolean inNumber = false;
+
 		// Go through each character
 		for (char currCharacter : line.toCharArray()) {
 			// If it's a string, then ignore
@@ -99,10 +102,18 @@ public class Tokenizer {
 					case ' ':
 						// If there exists word stored in prev
 						if (prev.length() > 0) {
-							// Create new token with word
-							Token word = new Token(Token.Type.WORD, prev);
-							
-							tokenizedArray.add(word);
+							// Determine if is number
+							if (inNumber) {
+								Token number = new Token(Token.Type.NUMBER, prev);
+								tokenizedArray.add(number);
+
+								inNumber = false;  // Reset
+							} else {
+								// Create new token with word
+								Token word = new Token(Token.Type.WORD, prev);
+								
+								tokenizedArray.add(word);
+							}
 						}
 	
 						prev = "";  // Reset
@@ -115,6 +126,14 @@ public class Tokenizer {
 	
 					// Not key character or whitespace
 					default:
+						// Determine if is number (and first number)
+						if (prev.length() == 0 && Character.isDigit(currCharacter)) {
+							inNumber = true;
+						} else if (!(inNumber && currCharacter == '.')) {
+							// If not . or number, then is not a number
+							inNumber = false;
+						}
+
 						// Add to store
 						prev += String.valueOf(currCharacter);
 						break;
