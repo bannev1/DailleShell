@@ -9,6 +9,7 @@ import exceptions.ExitProgram;
 import executor.commands.Registry;
 import executor.commands.Result;
 import parser.nodes.Node;
+import parser.nodes.ValueNode;
 import parser.nodes.CommandNode;
 import tokens.Token;
 
@@ -43,6 +44,11 @@ public class Executor {
 			}
 			
 			return result;
+		}
+
+		// If just a number
+		if (currNode instanceof ValueNode v) {
+			return new Result(0, v.value);
 		}
 
 		Result left;
@@ -99,6 +105,52 @@ public class Executor {
 
 					return right;
 				}
+
+			// If hit arithmetic operator
+			case Token.Type.DIVIDE,
+				Token.Type.MULTIPLY,
+				Token.Type.ADD,
+				Token.Type.SUBTRACT:
+				// Get result of both sides
+				left = executeRecursively(currNode.leftNode);
+				right = executeRecursively(currNode.rightNode);
+
+				double leftNum;
+				double rightNum;
+
+				// Try to get number equivalents
+				try {
+					leftNum = Double.parseDouble(left.output());
+				} catch (NumberFormatException err) {
+					// Otherwise just use execution result number
+					leftNum = (double) left.execResult();
+				}
+
+				try {
+					rightNum = Double.parseDouble(right.output());
+				} catch (NumberFormatException err) {
+					// Otherwise just use execution result number
+					rightNum = (double) right.execResult();
+				}
+
+				double result = 0.0;
+
+				// Execute appropriate operation
+				switch (currNode.value) {
+					case Token.Type.DIVIDE ->
+						result = leftNum / rightNum;
+					
+					case Token.Type.MULTIPLY ->
+						result = leftNum * rightNum;
+					
+					case Token.Type.ADD ->
+						result = leftNum + rightNum;
+					
+					case Token.Type.SUBTRACT ->
+						result = leftNum - rightNum;
+				}
+
+				return new Result(0, String.valueOf(result));
 			
 			// Otherwise throw error
 			default:

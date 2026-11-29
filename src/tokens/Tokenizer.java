@@ -2,6 +2,8 @@ package tokens;
 
 import java.util.ArrayList;
 
+import exceptions.SyntaxError;
+
 /**
  * This program helps convert plain text into tokens
  *
@@ -115,7 +117,25 @@ public class Tokenizer {
 							prev = "";  // Reset
 						}
 
-						tokenizedArray.add(new Token(Token.Type.ARITHMETIC, String.valueOf(currCharacter)));
+						Token.Type type = null;
+
+						// Determine token type
+						switch (currCharacter) {
+							case '/' ->
+								type = Token.Type.DIVIDE;
+
+							case '*' ->
+								type = Token.Type.MULTIPLY;
+
+							case '-' ->
+								type = Token.Type.ADD;
+
+							case '+' ->
+								type = Token.Type.SUBTRACT;
+						}
+
+						// Create token
+						tokenizedArray.add(new Token(type, String.valueOf(currCharacter)));
 						break;
 	
 					// Not key character or whitespace

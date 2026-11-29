@@ -17,6 +17,9 @@ public record Token(Type type, String text) {
 		AND,
 		OR,
 		NUMBER,
-		ARITHMETIC  // Arithmetic operators /, *, +, -
+		DIVIDE,
+		MULTIPLY,
+		ADD,
+		SUBTRACT
 	}
 }
