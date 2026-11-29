@@ -39,6 +39,7 @@
 	- [3. Usage](#3-usage)
 		- [Commands](#commands)
 		- [Operators](#operators)
+		- [Operands](#operands)
 	- [4. Roadmap](#4-roadmap)
 		- [v2.0.0](#v200)
 		- [v1.0.0](#v100)
@@ -160,7 +161,7 @@ See the following table for an overview of how each supported command works:
 | `path` | `path` | Outputs the current absolute/full path <br>If you change the path with `go`, this output also changes | *Sample output of `path;`:* <br> `C:\Users\username\Downloads` |
 | `create` | `create <dir/file> <ITEM NAME>` | Allows you to create the desired directory/folder or file with the specified name `<ITEM NAME>` <br> Remember to  | `create dir Folder;`<br>`create file My File.txt;` |
 | `read` | `read <FILE NAME>` | Reads the file specified by `<FILE NAME>` and outputs it | `read file.txt;`<br>`read My File.txt;` |
-| `rename` | `rename <PATH TO FILE/FOLDER> <NEW NAME>` | Renames a file or folder located at `<PATH TO FILE/FOLDER>` to the specified `<NEW NAME>`<br>*Note spaces are **not** yet allowed in either the path or the name for this command.* | `rename myFolder folderA;`<br>`rename Downloads/aFolder folderB;`<br>`rename textFile.txt file.txt;`<br>`rename Folder/myFile.exe newName.exe;` |
+| `rename` | `rename <PATH TO FILE/FOLDER> <NEW NAME>` | Renames a file or folder located at `<PATH TO FILE/FOLDER>` to the specified `<NEW NAME>`<br>*Note if you wish to use spaces in either argument, please wrap your path in `"`.* | `rename myFolder folderA;`<br>`rename Downloads/aFolder folderB;`<br>`rename textFile.txt file.txt;`<br>`rename Folder/myFile.exe newName.exe;` |
 | `exit` | `exit` | Exits the program | `exit;` |
 
 ### Operators
@@ -173,6 +174,12 @@ Below exists a table of current supported operators:
 | :---: | :--- | :---: |
 | `&` | Means **AND**. <br>If the command to its left executed successfully, will also execute the command to its right | `go path & create file myFile.txt;` |
 | `?` | Means **OR**. <br>If the command to its left executed successfully, it will *not* execute the command to its right | `create file myPath/myFile.txt ? create dir myPath;` |
+
+### Operands
+
+String and number operands are also supported! With your text wrapped in `"`, you've successfully created a [string](https://en.wikipedia.org/wiki/String_(computer_science))! Numbers including both integers and decimals are supported as well!
+
+For example, `rename "my path" path` is a valid command.
 
 ## 4. Roadmap
 
