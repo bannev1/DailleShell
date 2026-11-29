@@ -35,7 +35,18 @@ public class Executor {
 		}
 		
 		// If just a command
-		if (currNode instanceof CommandNode) {
+		if (currNode instanceof CommandNode c) {
+			// Determine if is a single number
+			if (c.value.size() == 1) {
+				Token curr = c.value.get(0);
+				
+				if (curr.type() == Token.Type.NUMBER) {
+					// Return "executed" number
+					return new Result(0, curr.text());
+				}
+			}
+
+			// Otherwise execute
 			Result result = executeCommands((CommandNode) currNode);
 			
 			// Output result
@@ -44,11 +55,6 @@ public class Executor {
 			}
 			
 			return result;
-		}
-
-		// If just a number
-		if (currNode instanceof ValueNode v) {
-			return new Result(0, v.value);
 		}
 
 		Result left;
