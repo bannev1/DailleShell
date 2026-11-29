@@ -15,6 +15,8 @@ public record Token(Type type, String text) {
 		WORD,  // Command names, flags, filenames, arguments
 		SEMICOLON,
 		AND,
-		OR
+		OR,
+		STRING,  // Anything covered in ""
+		NUMBER
 	}
 }

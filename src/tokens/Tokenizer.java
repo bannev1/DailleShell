@@ -30,72 +30,97 @@ public class Tokenizer {
 		// If there was a semicolon
 		boolean ifSemicolon = false;
 
+		// If is in a string
+		boolean inString = false;
+
 		// Go through each character
 		for (char currCharacter : line.toCharArray()) {
-			switch (currCharacter) {
-				// AND
-				case '&':
-					// If there exists word stored in prev
-					if (prev.length() > 0) {
-						// Create new token with word
-						Token word = new Token(Token.Type.WORD, prev);
-						prev = "";  // Reset
+			// If it's a string, then ignore
+			if (inString) {
+				// End string
+				if (currCharacter == '"') {
+					inString = false;
+					Token string = new Token(Token.Type.STRING, prev);
+					prev = "";
 
-						tokenizedArray.add(word);
-					}
-
-					tokenizedArray.add(new Token(Token.Type.AND, "&"));
-					break;
-
-				// OR
-				case '?':
-					// If there exists word stored in prev
-					if (prev.length() > 0) {
-						// Create new token with word
-						Token word = new Token(Token.Type.WORD, prev);
-						prev = "";  // Reset
-
-						tokenizedArray.add(word);
-					}
-
-					tokenizedArray.add(new Token(Token.Type.OR, "?"));
-					break;
-					
-				// SEMICOLON
-				case ';':
-					// If there exists word stored in prev
-					if (prev.length() > 0) {
-						// Create new token with word
-						Token word = new Token(Token.Type.WORD, prev);
-						prev = "";  // Reset
-						
-						tokenizedArray.add(word);
-					}
-					
-					ifSemicolon = true;
-					semicolonAmt++;
-					tokenizedArray.add(new Token(Token.Type.SEMICOLON, ";"));
-					break;
-
-				// WORD / Whitespace
-				case ' ':
-					// If there exists word stored in prev
-					if (prev.length() > 0) {
-						// Create new token with word
-						Token word = new Token(Token.Type.WORD, prev);
-						
-						tokenizedArray.add(word);
-					}
-
-					prev = "";  // Reset
-					break;
-
-				// Not key character or whitespace
-				default:
-					// Add to store
+					tokenizedArray.add(string);
+				} else {
 					prev += String.valueOf(currCharacter);
-					break;
+				}
+			
+			// Otherwise
+			} else {
+				switch (currCharacter) {
+					// AND
+					case '&':
+						// If there exists word stored in prev
+						if (prev.length() > 0) {
+							// Create new token with word
+							Token word = new Token(Token.Type.WORD, prev);
+							prev = "";  // Reset
+	
+							tokenizedArray.add(word);
+						}
+	
+						tokenizedArray.add(new Token(Token.Type.AND, "&"));
+						break;
+	
+					// OR
+					case '?':
+						// If there exists word stored in prev
+						if (prev.length() > 0) {
+							// Create new token with word
+							Token word = new Token(Token.Type.WORD, prev);
+							prev = "";  // Reset
+	
+							tokenizedArray.add(word);
+						}
+	
+						tokenizedArray.add(new Token(Token.Type.OR, "?"));
+						break;
+						
+					// SEMICOLON
+					case ';':
+						// If there exists word stored in prev
+						if (prev.length() > 0) {
+							// Create new token with word
+							Token word = new Token(Token.Type.WORD, prev);
+							prev = "";  // Reset
+							
+							tokenizedArray.add(word);
+						}
+						
+						ifSemicolon = true;
+						semicolonAmt++;
+						tokenizedArray.add(new Token(Token.Type.SEMICOLON, ";"));
+						break;
+	
+					// WORD / Whitespace
+					case ' ':
+						// If there exists word stored in prev
+						if (prev.length() > 0) {
+							// Create new token with word
+							Token word = new Token(Token.Type.WORD, prev);
+							
+							tokenizedArray.add(word);
+						}
+	
+						prev = "";  // Reset
+						break;
+					
+					// STRING
+					case '"':
+						inString = true;
+						break;
+	
+					// Not key character or whitespace
+					default:
+						// Add to store
+						prev += String.valueOf(currCharacter);
+						break;
+				}
 			}
+
 		}
 
 		return ifSemicolon;
