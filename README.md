@@ -185,7 +185,8 @@ For example, `rename "my path" path` is a valid command.
 ## 4. Roadmap
 
 > [!NOTE]
-> Please see the official [Kanban Roadmap](https://github.com/users/bannev1/projects/10) for more details.
+> Please see the official [Kanban Roadmap](https://github.com/users/bannev1/projects/10) for details on what is currently being developed
+> This roadmap represents a more broad spectrum of what features are planned to be implemented
 
 ### v1.0.0
 
