@@ -188,7 +188,7 @@ For example, `rename "my path" path` is a valid command.
 
 ### v2.0.0
 
-- [ ] Support for external commands (i.e, Vim, git, etc)
+- [x] Support for external commands (i.e, Vim, git, etc)
 - [x] Support for quotation marks in commands
 - [ ] Ability to download new commands
 - [ ] Support for basic arithmetic
