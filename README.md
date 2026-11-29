@@ -189,7 +189,7 @@ For example, `rename "my path" path` is a valid command.
 ### v2.0.0
 
 - [ ] Support for external commands (i.e, Vim, git, etc)
-- [ ] Support for quotation marks in commands
+- [x] Support for quotation marks in commands
 - [ ] Ability to download new commands
 - [ ] Support for basic arithmetic
 - [ ] Thread support for commands *(allowing multiple commands to be executed at the same time)*
@@ -199,12 +199,15 @@ For example, `rename "my path" path` is a valid command.
 - [ ] Create compiler for .daille files
 
 ### v1.0.0
-- [x] Successfully tokenize user input
-- [x] Parse and create working Abstract Syntax Tree from tokens
-- [x] Create basic `exit` command
-- [x] Create basic `create`, `go`, `path`, `read`, and `rename` commands
-- [x] Create functional `&`/**AND** operator
-- [x] Create functional `?`/**OR** operator
+- [x] Take in a command & break it into pieces
+  - [x] Successfully tokenize user input
+  - [x] Parse and create working Abstract Syntax Tree from tokens
+- [x] Execute commands
+  - [x] Create basic `exit` command
+  - [x] Create basic `create`, `go`, `path`, `read`, and `rename` commands
+- [x] Chain commands together
+  - [x] Create functional `&`/**AND** operator
+  - [x] Create functional `?`/**OR** operator
 
 ## 5. Contributing
 
