@@ -41,8 +41,9 @@
 		- [Operators](#operators)
 		- [Operands](#operands)
 	- [4. Roadmap](#4-roadmap)
-		- [v2.0.0](#v200)
 		- [v1.0.0](#v100)
+		- [v2.0.0](#v200)
+		- [v3.0.0](#v300)
 	- [5. Contributing](#5-contributing)
 	- [6. License](#6-license)
 	- [7. Credits](#7-credits)
@@ -184,21 +185,11 @@ For example, `rename "my path" path` is a valid command.
 ## 4. Roadmap
 
 > [!NOTE]
-> Please see the official [Kanban Roadmap](https://github.com/users/bannev1/projects/10) for more details.
-
-### v2.0.0
-
-- [x] Support for external commands (i.e, Vim, git, etc)
-- [x] Support for quotation marks in commands
-- [ ] Ability to download new commands
-- [ ] Support for basic arithmetic
-- [ ] Thread support for commands *(allowing multiple commands to be executed at the same time)*
-- [ ] Pipe `|` operator allowing for the input of one command to be "piped" into another command
-- [ ] Ability to configure the shell
-  - [ ] Option to remove its requirement of semicolons for each command
-- [ ] Create compiler for .daille files
+> Please see the official [Kanban Roadmap](https://github.com/users/bannev1/projects/10) for details on what is currently being developed.
+> **This roadmap represents a more broad spectrum of what features are planned to be implemented**
 
 ### v1.0.0
+
 - [x] Take in a command & break it into pieces
   - [x] Successfully tokenize user input
   - [x] Parse and create working Abstract Syntax Tree from tokens
@@ -208,6 +199,36 @@ For example, `rename "my path" path` is a valid command.
 - [x] Chain commands together
   - [x] Create functional `&`/**AND** operator
   - [x] Create functional `?`/**OR** operator
+
+### v2.0.0
+
+- [ ] Redirects
+  - [x] Support for external commands (i.e, Vim, git, etc)
+  - [ ] Ability to download new commands
+- [x] Support for quotation marks in commands
+- [ ] Support for basic arithmetic
+- [ ] Pipe `|` operator allowing for the input of one command to be "piped" into another command
+- [ ] Create compiler for .daille files
+
+### v3.0.0
+
+- [ ] Allow line editing
+  - [ ] Add line editing support
+  - [ ] Add arrow key support
+- [ ] Remove reliancy on basic Java
+- [ ] Background support
+  - [ ] Thread support for commands *(allowing multiple commands to be executed at the same time)*
+  - [ ] Manage current background tasks
+- [ ] Scripting support
+  - [ ] If/else statements
+  - [ ] Loops
+  - [ ] Print/'echo'
+  - [ ] Variables
+- [ ] Configuration files
+  - [ ] Option to remove its requirement of semicolons for each command
+  - [ ] Aliases
+  - [ ] Better error messages
+  - [ ] Customization options for shell
 
 ## 5. Contributing
 
