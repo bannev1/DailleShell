@@ -40,7 +40,7 @@ public class Tokenizer {
 				// End string
 				if (currCharacter == '"') {
 					inString = false;
-					Token string = new Token(Token.Type.STRING, prev);
+					Token string = new Token(Token.Type.WORD, prev);
 					prev = "";
 
 					tokenizedArray.add(string);

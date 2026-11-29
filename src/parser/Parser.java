@@ -49,8 +49,10 @@ public class Parser {
 	private Node parseCommand() throws SyntaxError {
 		ArrayList<Token> command = new ArrayList<>();
 		
-		// While currently on WORD, add to command
-		while (index < tokens.size() && isOperator(Token.Type.WORD)) {
+		// While currently on WORD or a valid object, add to command
+		while (index < tokens.size() && 
+			(isOperator(Token.Type.WORD) || 
+			isOperator(Token.Type.NUMBER))) {
 			command.add(tokens.get(index));
 			index++;
 		}
@@ -78,7 +80,10 @@ public class Parser {
 		}
 
 		// While on an operator (that's not a semicolon)
-		while (index < tokens.size() && (!isOperator(Token.Type.WORD)) && (!isOperator(Token.Type.SEMICOLON))) {
+		while (index < tokens.size() && 
+		(!isOperator(Token.Type.WORD)) && 
+		(!isOperator(Token.Type.NUMBER)) &&
+		(!isOperator(Token.Type.SEMICOLON))) {
 			Token.Type operator = tokens.get(index).type();
 			index++;
 

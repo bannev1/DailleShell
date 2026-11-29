@@ -12,11 +12,10 @@ package tokens;
 public record Token(Type type, String text) {
 	// Different types of commands
 	public enum Type {
-		WORD,  // Command names, flags, filenames, arguments
+		WORD,  // Command names, flags, filenames, arguments INCLUDING Strings
 		SEMICOLON,
 		AND,
 		OR,
-		STRING,  // Anything covered in ""
 		NUMBER
 	}
 }
