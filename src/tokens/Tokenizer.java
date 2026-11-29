@@ -33,9 +33,6 @@ public class Tokenizer {
 		// If is in a string
 		boolean inString = false;
 
-		// If is a number
-		boolean inNumber = false;
-
 		// Go through each character
 		for (char currCharacter : line.toCharArray()) {
 			// If it's a string, then ignore
@@ -59,10 +56,8 @@ public class Tokenizer {
 						// If there exists word stored in prev
 						if (prev.length() > 0) {
 							// Create new token with word
-							Token word = new Token(Token.Type.WORD, prev);
+							createWordToken(prev);
 							prev = "";  // Reset
-	
-							tokenizedArray.add(word);
 						}
 	
 						tokenizedArray.add(new Token(Token.Type.AND, "&"));
@@ -73,10 +68,8 @@ public class Tokenizer {
 						// If there exists word stored in prev
 						if (prev.length() > 0) {
 							// Create new token with word
-							Token word = new Token(Token.Type.WORD, prev);
+							createWordToken(prev);
 							prev = "";  // Reset
-	
-							tokenizedArray.add(word);
 						}
 	
 						tokenizedArray.add(new Token(Token.Type.OR, "?"));
@@ -87,10 +80,8 @@ public class Tokenizer {
 						// If there exists word stored in prev
 						if (prev.length() > 0) {
 							// Create new token with word
-							Token word = new Token(Token.Type.WORD, prev);
+							createWordToken(prev);
 							prev = "";  // Reset
-							
-							tokenizedArray.add(word);
 						}
 						
 						ifSemicolon = true;
@@ -102,18 +93,8 @@ public class Tokenizer {
 					case ' ':
 						// If there exists word stored in prev
 						if (prev.length() > 0) {
-							// Determine if is number
-							if (inNumber) {
-								Token number = new Token(Token.Type.NUMBER, prev);
-								tokenizedArray.add(number);
-
-								inNumber = false;  // Reset
-							} else {
-								// Create new token with word
-								Token word = new Token(Token.Type.WORD, prev);
-								
-								tokenizedArray.add(word);
-							}
+							// Create new token with word
+							createWordToken(prev);
 						}
 	
 						prev = "";  // Reset
@@ -126,14 +107,6 @@ public class Tokenizer {
 	
 					// Not key character or whitespace
 					default:
-						// Determine if is number (and first number)
-						if (prev.length() == 0 && Character.isDigit(currCharacter)) {
-							inNumber = true;
-						} else if (!(inNumber && currCharacter == '.')) {
-							// If not . or number, then is not a number
-							inNumber = false;
-						}
-
 						// Add to store
 						prev += String.valueOf(currCharacter);
 						break;
@@ -171,5 +144,25 @@ public class Tokenizer {
 	// Determine if there's still a semicolon
 	public boolean hasSemicolon() {
 		return semicolonAmt > 0;
+	}
+
+
+	// Creates appropriate token (selected either as NUMBER or WORD)
+	private void createWordToken(String text) {
+		if (text.isEmpty()) {
+			return;
+		}
+
+		// Determine type
+		Token.Type type;
+
+		// Regex to determine if is appropriate number or not
+		if (text.matches("-?\\d+(\\.\\d+)?")) {
+			type = Token.Type.NUMBER;
+		} else {
+			type = Token.Type.WORD;
+		}
+
+		tokenizedArray.add(new Token(type, text));
 	}
 }
