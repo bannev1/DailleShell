@@ -66,14 +66,9 @@ As the average developer has exposure to at least one programming language, this
 
 ### Demonstration
 
-I've authored a quick video demonstration illustrating what this project is, what it does, how it works, and what future features are planned to be implemented in it. Please see said video [here](https://youtu.be/OGGfdVim3mY).
+I've authored a quick video demonstration illustrating what this project is, what it does, how it works, and what future features are planned to be implemented in it.
 
-<iframe src="https://youtu.be/OGGfdVim3mY" 
-        title="YouTube video player" 
-        frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-        allowfullscreen>
-</iframe>
+[![Watch the video](https://youtu.be/OGGfdVim3mY)](https://youtu.be/OGGfdVim3mY)
 
 ### How it Works
 
