@@ -29,6 +29,7 @@
 	- [Table of Contents](#table-of-contents)
 	- [1. Introduction](#1-introduction)
 		- [The Problem](#the-problem)
+		- [Demonstration](#demonstration)
 		- [How it Works](#how-it-works)
 		- [Tech Stack](#tech-stack)
 	- [2. Installation](#2-installation)
@@ -62,6 +63,17 @@ This project aims to help young, learning developers easily grasp how to use its
 It's designed to be different from your typical shell, *(it uses `go` to change directory instead of `cd`)* but still be intuitive such that the average person should vaguely be able to understand what is going on. `go` is more intuitively understood by the average person to go somewhere *(a different directory, perhaps?)*, whereas `cd` is an acronym which likely would require a quick Google search to comprehend.
 
 As the average developer has exposure to at least one programming language, this shell also features the infamous semicolon `;`. The semicolon is **required** after each command, to mimic the average programming language. *Why?* It aims to enforce the common understanding that a shell is a programming language.
+
+### Demonstration
+
+I've authored a quick video demonstration illustrating what this project is, what it does, how it works, and what future features are planned to be implemented in it. Please see said video [here](https://youtu.be/OGGfdVim3mY).
+
+<iframe src="https://youtu.be/OGGfdVim3mY" 
+        title="YouTube video player" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen>
+</iframe>
 
 ### How it Works
 
