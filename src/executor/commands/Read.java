@@ -26,13 +26,7 @@ public class Read extends Command {
 		}
 
 		// Get path of the to-read item
-		String path = "";
-
-		for (int i = 1; i < args.size(); i++) {
-			path += args.get(i) + " ";
-		}
-
-		path = path.trim();
+		String path = String.join(" ", args);
 
 		// Access file
 		File target = new File(path);
